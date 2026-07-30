@@ -2,8 +2,8 @@ package pageObjects;
 
 
 import com.codeborne.selenide.SelenideElement;
-import pages.components.CalendarComponent;
-import pages.components.RegistrationResultComponent;
+import pageObjects.components.CalendarComponent;
+import pageObjects.components.RegistrationResultComponent;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -120,7 +120,6 @@ public class RegistrationFormPage {
         submitButton.click();
         return this;
     }
-
 
     public RegistrationFormPage checkFormValidation() {
         userForm.shouldHave(cssClass("was-validated"));
