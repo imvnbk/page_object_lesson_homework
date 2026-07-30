@@ -1,5 +1,5 @@
 import org.junit.jupiter.api.Test;
-import testdata.pageObjects.TextBoxPage;
+import pageObjects.TextBoxPage;
 
 import static testdata.TestData.*;
 

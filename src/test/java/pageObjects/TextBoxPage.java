@@ -1,4 +1,4 @@
-package testdata.pageObjects;
+package pageObjects;
 
 import com.codeborne.selenide.SelenideElement;
 

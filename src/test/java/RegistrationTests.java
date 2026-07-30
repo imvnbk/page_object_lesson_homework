@@ -1,5 +1,5 @@
 import org.junit.jupiter.api.*;
-import testdata.pageObjects.RegistrationFormPage;
+import pageObjects.RegistrationFormPage;
 
 import static testdata.TestData.*;
 
@@ -13,6 +13,7 @@ public class RegistrationTests extends TestBase {
         // Заполнение полей в таблице
         registrationFormPage
                 .openPage()
+                .removeBanners()
                 .typeFirstName(name)
                 .typeLastName(surname)
                 .typeUserEmail(userEmail)
@@ -61,6 +62,7 @@ public class RegistrationTests extends TestBase {
     void firstNameValidationTest() {
         registrationFormPage
                 .openPage()
+                .removeBanners()
                 .submitForm()
                 .checkFormValidation()
                 .checkFirstNameValidationError()
@@ -71,6 +73,7 @@ public class RegistrationTests extends TestBase {
     void lastNameValidationTest() {
         registrationFormPage
                 .openPage()
+                .removeBanners()
                 .submitForm()
                 .checkFormValidation()
                 .checkLastNameValidationError()
@@ -82,6 +85,7 @@ public class RegistrationTests extends TestBase {
         // Нажимаем Submit без заполнения формы
         registrationFormPage
                 .openPage()
+                .removeBanners()
                 .submitForm()
                 .checkFormValidation()
                 .checkPhoneNumberValidationError()

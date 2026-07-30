@@ -1,17 +1,20 @@
-package testdata.pageObjects;
+package pageObjects;
 
 
 import com.codeborne.selenide.SelenideElement;
 import pages.components.CalendarComponent;
+import pages.components.RegistrationResultComponent;
 
 import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 
 public class RegistrationFormPage {
 
     private final CalendarComponent calendar = new CalendarComponent();
+    private final RegistrationResultComponent registrationResult =
+            new RegistrationResultComponent();
+
 
     private final SelenideElement firstNameInput = $("#firstName");
     private final SelenideElement lastNameInput = $("#lastName");
@@ -27,12 +30,16 @@ public class RegistrationFormPage {
     private final SelenideElement stateCityWrapper = $("#stateCity-wrapper");
     private final SelenideElement stateDropdown = $("#state");
     private final SelenideElement cityDropdown = $("#city");
-    private final SelenideElement resultTable = $(".table-responsive");
-    private final SelenideElement userForm = $("#userForm");
     private final SelenideElement modalTitle = $("#example-modal-sizes-title-lg");
+    private final SelenideElement userForm = $("#userForm");
+
 
     public RegistrationFormPage openPage() {
         open("/automation-practice-form");
+        return this;
+    }
+
+    public RegistrationFormPage removeBanners() {
         executeJavaScript("document.getElementById('fixedban')?.remove();");
         executeJavaScript("document.querySelector('footer')?.remove();");
         return this;
@@ -109,16 +116,11 @@ public class RegistrationFormPage {
         return this;
     }
 
-
     public RegistrationFormPage submitForm() {
         submitButton.click();
         return this;
     }
 
-    public RegistrationFormPage checkResultTable(String value) {
-        resultTable.shouldHave(text(value));
-        return this;
-    }
 
     public RegistrationFormPage checkFormValidation() {
         userForm.shouldHave(cssClass("was-validated"));
@@ -142,6 +144,11 @@ public class RegistrationFormPage {
 
     public RegistrationFormPage checkPhoneNumberValidationError() {
         userNumberInput.shouldHave(cssValue("border-color", "rgb(220, 53, 69)"));
+        return this;
+    }
+
+    public RegistrationFormPage checkResultTable(String value) {
+        registrationResult.checkResultTable(value);
         return this;
     }
 }
