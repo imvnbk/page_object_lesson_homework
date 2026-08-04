@@ -1,13 +1,16 @@
+import io.qameta.allure.Story;
 import org.junit.jupiter.api.*;
 import pageObjects.RegistrationFormPage;
 
 import static testdata.TestData.*;
 
+@Story("Проверка формы регистрации")
 public class RegistrationTests extends TestBase {
 
     RegistrationFormPage registrationFormPage = new RegistrationFormPage();
 
     @Test
+    @DisplayName("Успешное заполнение всей формы")
     void successfulFillFormTest() {
 
         // Заполнение полей в таблице
@@ -41,6 +44,7 @@ public class RegistrationTests extends TestBase {
     }
 
     @Test
+    @DisplayName("Успешное заполнение только обязательных полей формы")
     void onlyRequiredFieldsFillTest() {
 
         registrationFormPage
@@ -59,6 +63,7 @@ public class RegistrationTests extends TestBase {
     }
 
     @Test
+    @DisplayName("Проверка валидации поля \"Имя\"")
     void firstNameValidationTest() {
         registrationFormPage
                 .openPage()
@@ -70,6 +75,7 @@ public class RegistrationTests extends TestBase {
     }
 
     @Test
+    @DisplayName("Проверка валидации поля \"Фамилия\"")
     void lastNameValidationTest() {
         registrationFormPage
                 .openPage()
@@ -81,6 +87,7 @@ public class RegistrationTests extends TestBase {
     }
 
     @Test
+    @DisplayName("Проверка валидации поля \"Номер телефона\"")
     void userNumberValidationTest() {
         // Нажимаем Submit без заполнения формы
         registrationFormPage
